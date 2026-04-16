@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Collector</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css?v=3">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Error Boundary -->
+        <div id="error-boundary" class="error-boundary hidden">
+            <div class="error-content">
+                <span class="error-icon">⚠️</span>
+                <h3>Network Error</h3>
+                <p id="error-message">Unable to connect to Aether AI.</p>
+                <button id="retry-btn" class="control-btn">Retry Connection</button>
+            </div>
+        </div>
+
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">✨</span>
+                <span class="logo-text">MASTER COLLECTOR</span>
+            </div>
+            
+            <div class="sidebar-controls">
+                <div class="toggle-container" title="Determine how multiple genres interact">
+                    <span class="toggle-label text-dim">Match ANY</span>
+                    <label class="switch">
+                        <input type="checkbox" id="logic-toggle" checked>
+                        <span class="slider round"></span>
+                    </label>
+                    <span class="toggle-label text-bright">Match ALL</span>
+                </div>
+                
+                <div class="filter-header" style="margin-bottom: 10px;">
+                    <span class="filter-count" id="filter-count">0 filters</span>
+                    <button class="clear-btn" id="clear-filters">Clear All</button>
+                </div>
+                
+                <button id="api-setup-btn" class="control-btn" style="background: transparent; border: 1px dashed var(--accent); color: var(--accent); width: 100%;">🔑 TMDB API Setup</button>
+            </div>
+
+            <nav class="accordion-nav" id="accordion-nav">
+                <!-- Accordions dynamically injected -->
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="Search movies by title...">
+                    <button class="search-btn">🔍</button>
+                </div>
+                <!-- Mobile Menu Button -->
+                <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+                <div class="user-profile">
+                    <div class="user-avatar">AD</div>
+                </div>
+            </header>
+
+            <section class="content-section">
+                <div class="section-header" style="display: flex; justify-content: space-between; align-items: baseline;">
+                    <h2 id="view-title">Popular Movies</h2>
+                </div>
+
+                <!-- Featured Hero Banner -->
+                <div id="hero-banner" class="hero-banner hidden">
+                    <div class="hero-bg" id="hero-bg"></div>
+                    <div class="hero-overlay"></div>
+                    <div class="hero-content">
+                        <div class="hero-meta" id="hero-meta">
+                            <span class="hero-badge">#1 Trending</span>
+                            <span id="hero-category">Movie</span>
+                        </div>
+                        <h1 class="hero-title" id="hero-title">Movie Title</h1>
+                        <p class="hero-desc" id="hero-desc">Discover the top trending masterpiece based on your selected filters.</p>
+                        <div class="hero-actions">
+                            <button class="hero-btn primary">▶ Play Now</button>
+                            <button class="hero-btn secondary">+ Add List</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="empty-state hidden" id="empty-state">
+                    <h3>No Matches Found</h3>
+                    <p>Try relaxing your filters or switching to 'Match ANY' mode.</p>
+                </div>
+
+                <div class="movie-grid" id="movie-grid">
+                    <!-- Cards -->
+                </div>
+                
+                <!-- Observer Target -->
+                <div id="scroll-target" class="scroll-target"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for API Details -->
+    <div id="api-modal" class="modal hidden">
+        <div class="modal-content" style="max-width: 500px; padding: 30px; background: #111; border: 1px solid var(--accent); border-radius: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 style="color: var(--accent);">TMDB API Setup</h3>
+                <span class="close-api-modal" style="cursor: pointer; font-size: 24px;">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p style="color: var(--text-secondary); line-height: 1.5; margin-bottom: 15px;">To run the Offline Mapping tool properly and fetch high-resolution posters, you need a free API Key from TMDB.</p>
+                <ol style="color: var(--text-secondary); line-height: 1.6; margin-left: 20px; margin-bottom: 20px;">
+                    <li>Go to <a href="https://www.themoviedb.org/signup" target="_blank" style="color: var(--accent);">TMDB's website</a> and create an account.</li>
+                    <li>Navigate to your Account Settings > API.</li>
+                    <li>Click to request an API Key (Developer option).</li>
+                    <li>Fill out the basic form details.</li>
+                    <li>Copy your <strong>API Read Access Token (v4 auth)</strong> or default API Key.</li>
+                    <li>Create a <code>.env</code> file in the project route and add: <br><code style="background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px;">TMDB_API_KEY="your_key_here"</code></li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Movie Details -->
+    <div id="movie-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js?v=3"></script>
+</body>
+</html>

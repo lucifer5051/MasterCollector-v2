@@ -1,0 +1,8 @@
+Flask==3.0.2
+pandas==2.2.1
+rapidfuzz==3.6.2
+Flask-Cors==4.0.0
+Flask-Limiter==3.7.0
+requests==2.31.0
+numpy==1.26.4
+python-dotenv==1.0.1
